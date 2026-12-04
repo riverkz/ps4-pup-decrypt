@@ -1,0 +1,24 @@
+name: Build PS4 Payload
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Build with PS4 Payload SDK
+        uses: Scene-Collective/ps4-payload-sdk@v1
+        with:
+          app_path: .
+          build_command: make
+
+      - name: Upload Payload Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ps4-pup-decrypt
+          path: "*.bin"
